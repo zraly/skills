@@ -20,6 +20,15 @@ Match coverage to the scope of the change. Check the normal state, long and miss
 
 Use these scenarios both while designing and when checking the rendered interface. Derive standalone previews from the same rules the application uses. If a scenario cannot be rendered or verified, say which one and why.
 
+## Show rendered before-and-after comparisons
+
+When proposing or implementing visible changes to an existing interface, capture the current state before editing. Show the comparisons inline with the recommendations or results without waiting for a separate request. For proposal-only work, render the changes in an isolated preview and leave application source files untouched.
+
+- Group changes by the problem they solve. Keep interdependent changes together. For each independently decidable group, briefly explain the problem and intended improvement, then show only that group's changes against the original. Include a combined view when groups affect the overall composition.
+- Use browser screenshots of the actual interface. Match data, viewport, scale, interaction state, and framing across each pair. Include enough surrounding context to judge the effect. Label both versions in the user's language and place them side by side when legible, otherwise stack them.
+- For interactions, show the relevant states. Use an interactive preview or recording when timing or movement matters.
+- Inspect each comparison before sharing it. If the application is unavailable, render a standalone preview from the application's components, styles, and scenarios where possible. Label reconstructions clearly. If a comparison cannot be rendered, explain why. Never present generated artwork as a screenshot.
+
 ## Follow the application's established patterns
 
 - Before changing a shared pattern, find where it is used, including in standalone templates. Apply the change wherever the meaning and interaction are the same, and verify the reason for each exception.
