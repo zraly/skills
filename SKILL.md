@@ -1,0 +1,71 @@
+---
+name: zraly-ui
+description: Design, refine, and review user interfaces. Use when deciding on hierarchy, layout, spacing, icons, colors, components, or behavior as the interface changes state.
+---
+
+# Interface Design and Review
+
+## Make design decisions in order
+
+1. **What does the user need to understand or do in this state?** Identify the primary content, the current state, and the next action if one is needed. Distinguish what users look for while scanning from what they need once they start working with an individual item.
+2. **Where does the application already handle the same situation?** Look for the same purpose and interaction, including in other parts of the interface. Carry over the controls, hierarchy, icons, dimensions, and states. Check how the group’s container sets spacing, insets, and alignment for its elements. If the existing example does not fit, identify the specific difference that calls for a departure.
+3. **What should change first?** When it is unclear what belongs together, start with placement, spacing, and alignment. When the relationships are clear but secondary elements draw attention away from the primary one, adjust size, typography, or contrast using the application's design system.
+4. **How will you tell whether the change works?** Revisit the original problem in the rendered interface. When grouping elements, check whether it is apparent at a glance which content an action belongs to. When changing an interaction, check that the state change is perceptible and the content stays readable.
+
+## Derive scenarios from the actual code
+
+When you have access to both frontend and backend code, derive scenarios from the data the backend supplies and how the frontend renders it before designing or editing. Review visibility conditions, defaults, permissions, and changes at runtime. Identify which states, values, and combinations can actually occur for the affected elements.
+
+Match coverage to the scope of the change. Check the normal state, long and missing values, and empty and populated lists. Where the feature calls for it, also cover waiting, errors, completed or closed states, and differences in permissions. Include combinations where elements affect one another. One representative example can cover states that have the same effect on appearance and behavior.
+
+Use these scenarios both while designing and when checking the rendered interface. Derive standalone previews from the same rules the application uses. If a scenario cannot be rendered or verified, say which one and why.
+
+## Follow the application's established patterns
+
+- Before changing a shared pattern, find where it is used, including in standalone templates. Apply the change wherever the meaning and interaction are the same, and verify the reason for each exception.
+- If there is no suitable pattern, explain what makes the situation different and propose a solution within the visual system. Introduce a new pattern in an existing application only when explicitly requested, and clarify the scope if it has yet to be approved. In a new project, use the first real screens to establish reusable color roles, a spacing scale, and a type scale.
+
+## Establish hierarchy through spacing, alignment, and typography
+
+- **Align to visible edges.** For each prominent edge, identify the group it belongs to. Align its start and end with the content or the full area, depending on what it defines. Check alignment across adjacent groups as well as within each group. When groups form one visual column, compare their visible left and right edges in the rendered interface. Use a shared alignment line wherever those edges are meant to line up, and check that any offset has a clear purpose. If several groups are meant to share an edge, use a common inset where the layout allows it. After changing an inset, recheck the neighboring groups. When an alignment change affects interactive elements, compare their visible edges with nearby content at rest and in the relevant hover, focus, active, and selected states. Include any background, border, or highlight that appears only in those states.
+- **Assess nearby edges together.** When two visible edges are close together, check whether each helps distinguish a different part of the interface. If both emphasize the same boundary, let one element or the spacing alone establish it. Check states where the edges appear, move, or become more prominent.
+- Avoid arbitrary differences in alignment and spacing. Watch for small edge offsets and values for padding, margins, or gaps that fall outside the project's scale. Use the same values for equivalent relationships. Each exception should have a concrete reason grounded in the element's role or layout. Inspect the edges and gaps that are actually visible in every affected state, including hover and focus.
+- **When two outlines should create an even rim, derive the corner radii from the actual gap between their visible edges.** Where the horizontal and vertical parts of the same rim meet, keep the gap equally wide along both sides and around the curve. For circular corners, the arcs share a center and the difference between their radii equals the gap. Start with one inset and derive the second radius from it. In the rendered UI, account for any border or highlight offset that shifts the visible edge. Judge independent elements and intentional differences in inset by their role.
+- Distinguish spacing inside an element, spacing between elements in a group, and spacing between sections. Place a label closer to the value it describes than to a neighboring group.
+- Align like information along a shared axis in lists and tables. Align details and expanded content so it is clear which item they belong to.
+- **Use indentation to convey structure and hierarchy.** When parts of a continuous flow of content serve different purposes, consider whether indenting some of them would make the content easier to scan and their relationships clearer. Use an existing alignment line or a spacing step from the application's design system.
+- Group content, its description, and its actions by what they belong to. If proximity and alignment alone leave that relationship unclear, use an established grouping device such as a divider, background, or border. When side-by-side elements differ in height and centering makes an action look detached from its content, align them at the top. Position section-wide actions according to the section's structure and the established pattern.
+- Visually group actions users expect to find in the same place. Keep control dimensions consistent within a group. For side-by-side actions, match the height of their interactive areas and let the content determine their width. Make exceptions when the control's role or an established pattern calls for one.
+- Judge the width of a block in relation to nearby elements. In a narrow single-column layout, keep common edges unless the content needs a different width. Where more space is available, constrain width when that improves readability or makes the content easier to work with.
+- **Empty space should serve a purpose.** Look at the largest empty area in the composition. Would reducing it make grouping, hierarchy, readability, or interaction worse? If so, the space serves a purpose. Otherwise, adjust placement or size. Give the primary content room when a larger scale helps users work with it. If none of the elements benefit, compact the group. Judge the result by how clearly the elements relate and how easy they are to use.
+- Give primary content precedence through space, order, and typography. Give supporting text and metadata less visual weight. Use the existing size, weight, and color for each role while keeping the text readable.
+
+## Keep the meaning of icons and colors consistent
+
+- Use the same symbol for the same action in the same context. Follow the project's icon set and match optical size, stroke weight, and alignment. Size the interactive area separately to suit how the control is operated.
+- Use an icon alone for an easily recognized action and give it an accessible name. Add a visible label when the action is less familiar or easy to misinterpret. A decorative icon beside text is worthwhile if it helps users orient themselves or recognize a recurring action.
+- Before picking a color, identify its role, such as body text, selection, focus, or warning. Use the corresponding semantic token. If the same role needs adjustment in several places, start at its shared source and check the effect on other uses.
+- Make important states distinguishable independently of color. Verify contrast against the actual background in all supported themes.
+
+## Preserve context when layout or state changes
+
+- Preserve the order of work as the screen narrows. Decide what users need to keep at hand and what they can open as needed.
+- When content expands, disappears, or loads, check the surrounding interface too. Preserve orientation, selection, and focus where the interaction calls for it. When an element disappears, check what happens to the space it occupied.
+- Give timely feedback and describe the state the application can confirm. Show an immediate change ahead of confirmation when it can be safely reversed.
+- Use the application's established hover, focus, and pressed states. Check that it is clear which element is responding and that its content remains readable and recognizable.
+
+## Write status messages people can understand
+
+- Write messages about what happened or the current state so that a person unfamiliar with the system can understand them where they appear. Based on what the person just did or is looking at, identify the question they expect the message to answer. Answer it directly and include only what they need to understand the situation and any next step.
+
+## Use motion where it helps
+
+- For every UI change, consider the affected state and layout changes. Use a transition if it provides clear feedback, makes a state change perceptible, or helps users follow where content came from, where it went, or why nearby elements moved. Common cases include expanding, collapsing, and replacing content. For frequent actions, consider whether an instant change or very brief feedback conveys the same information.
+- For the same kind of interaction, use the project's shared component or its established transition and timing. If there is no suitable transition or several fit, explain the options and clarify the choice before implementing. Design a new transition within the shared motion system, and reuse its parameters and behavior wherever the interaction recurs. Respect reduced-motion preferences.
+
+## Verify decisions in the rendered interface
+
+- Check that alignment, spacing, and grouping hold as the size of the element, its container, or its content varies.
+- Depending on the scope, check typical, long, missing, and empty content. At narrow and wide screen widths, check common edges, alignment, and whether actions clearly belong to their content. When changing an interaction, also verify hover, focus, keyboard and touch operation, and, where relevant, progress, errors, and rapid repetition. Include elements introduced by shared styles. If verification was limited to a test page, say so.
+- Check a changed transition in the target interface in both directions, on rapid toggling, and with reduced motion enabled. Watch labels, buttons, and surrounding content. Elements that together change a section's dimensions should take part in the same transition.
+- When two solutions seem equally suitable, choose the one that preserves more useful context and requires less explanation during use.
