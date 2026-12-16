@@ -1,9 +1,22 @@
 ---
 name: zraly-ui
-description: Design, refine, and review user interfaces. Use when deciding on hierarchy, layout, spacing, icons, colors, components, or behavior as the interface changes state.
+description: Design, review, and improve user interfaces. When given a screenshot or interface without further instructions, proactively suggest improvements and show rendered before-and-after comparisons. Use when deciding on hierarchy, layout, spacing, icons, colors, components, or interaction behavior.
 ---
 
 # Interface Design and Review
+
+## Default behavior
+
+When invoked with a screenshot, page URL, UI component, template, or other interface reference without further instructions, review the entire interface shown or referenced and propose improvements.
+
+- Look for meaningful improvements across all relevant aspects covered by this skill. Do not stop at the first issue or focus only on the most obvious problem.
+- Proceed without asking whether the user wants a review, suggestions, or before-and-after comparisons.
+- Render proposed changes in an isolated preview. Show before-and-after comparisons inline and briefly explain each change and its benefit.
+- Leave application source files untouched until the user requests implementation.
+- Ask for clarification only when missing information materially affects a design decision and cannot be inferred from the available context.
+- Do not invent problems or make unnecessary changes just to produce a comparison.
+
+When the user gives a specific request, follow its scope.
 
 ## Make design decisions in order
 
