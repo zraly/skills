@@ -77,6 +77,7 @@ When proposing or implementing visible changes to an existing interface, capture
 - **Group related fields on one row** when they form a natural unit and each has enough space. Preserve a predictable reading and keyboard order.
 - **Keep supporting content with its control.** Align hints, validation messages, and contextual actions with the corresponding input. Align the label with the control itself even when messages wrap or appear dynamically.
 - **Adapt to the available container width.** Check the space left by sidebars and adjacent controls. Stack labels or fields before the inputs become cramped.
+- **Use placeholders only when they provide useful format guidance.** Prefer realistic examples for values whose expected format may be unclear. Avoid repeating labels, filling empty fields with decorative examples, or using placeholders to communicate essential instructions. Consider locale-specific formats and evaluate the visual noise of the entire empty form.
 - **Verify empty and populated forms.** Check typical and long values, translated labels, validation errors, and autofilled data. Evaluate how easily users can enter information, locate a specific field, and review existing values.
 
 ## Keep the meaning of icons and colors consistent
