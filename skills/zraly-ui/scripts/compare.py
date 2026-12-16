@@ -53,7 +53,7 @@ def main():
     parser.add_argument("output", type=Path)
     parser.add_argument("--labels", nargs=2, default=("Before", "After"))
     parser.add_argument("--layout", choices=("auto", "row", "column"), default="auto")
-    parser.add_argument("--scale", type=int, choices=(1, 2, 3, 4), default=1,
+    parser.add_argument("--scale", type=int, choices=(1, 2, 3, 4), default=2,
                         help="Screenshot pixels per CSS pixel, used only for layout and labels")
     parser.add_argument("--font", help="Path to a font supporting the label language")
     args = parser.parse_args()
