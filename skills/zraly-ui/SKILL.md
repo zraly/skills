@@ -114,3 +114,22 @@ When proposing or implementing visible changes to an existing interface, capture
 - Check the first render with delayed resources or an empty cache where relevant. Try viewport sizes where a small change makes text wrap or a scrollbar appear.
 - Check changed transitions in both directions, on rapid toggling, and with reduced motion enabled. Watch the surrounding interface from the first frame to the last. If anything jumps, slow down the transition or compare positions across frames to identify the cause.
 - When two solutions seem equally suitable, choose the one that preserves more useful context and requires less explanation during use.
+
+## Run a separate final review
+
+After preparing a proposal or implementing changes, take a fresh look at the whole affected interface in context. Start from the user's task and the rendered result. Check each requested change individually, then inspect the combined result for interactions and regressions beyond the original findings.
+
+Review each category independently. Track which checks passed, which need attention, which could not be verified, and which do not apply.
+
+- Visual hierarchy and emphasis
+- Horizontal and vertical alignment, checked separately
+- Spacing and grouping
+- Typography and readability
+- Consistency with existing components and patterns
+- Interaction states and accessibility
+- Responsive layout and content variations
+- Motion and layout stability
+
+When geometry matters and the rendered interface is available, supplement visual inspection with browser measurements. Compare the relevant visible elements using bounding rectangles and computed styles across representative states. Equal container dimensions can hide differences in the position of text, icons, or controls. Check the result visually for optical alignment.
+
+Resolve findings within the requested scope and recheck affected categories after corrections. For reviews, keep changes in the preview. Report remaining issues and verification limits briefly. Skip the full checklist in the response unless requested.
