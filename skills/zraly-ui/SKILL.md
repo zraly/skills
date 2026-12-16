@@ -69,6 +69,16 @@ When proposing or implementing visible changes to an existing interface, capture
 - Give primary content precedence through space, order, and typography. Give supporting text and metadata less visual weight. Use the existing size, weight, and color for each role while keeping the text readable.
 - **Avoid redundant emphasis.** Consider the emphasis an element already receives from its position, size, weight, and surrounding context before adding more. Within an already prominent heading or label, keep a consistent font weight unless highlighting a specific part meaningfully improves scanning or comprehension.
 
+## Design forms for scanning and data entry
+
+- **Size fields for realistic values.** Use a small set of recurring widths from the design system. Give short identifiers, postal codes, and phone numbers less space than names, addresses, and email addresses. Allow for international formats. Keep visible width independent of validation limits.
+- **Evaluate label placement.** For long forms with short, familiar labels and enough space, compare labels above the controls with a dedicated label column beside them. Align the starts of labels and controls along consistent axes. Prefer labels above when space is limited, labels are long, or questions require careful reading.
+- **Review the rhythm of the entire form.** Check whether repeated rows make fields hard to locate. Use meaningful differences in width, placement, and grouping to help users scan. Keep comfortable control sizes and spacing.
+- **Group related fields on one row** when they form a natural unit and each has enough space. Preserve a predictable reading and keyboard order.
+- **Keep supporting content with its control.** Align hints, validation messages, and contextual actions with the corresponding input. Align the label with the control itself even when messages wrap or appear dynamically.
+- **Adapt to the available container width.** Check the space left by sidebars and adjacent controls. Stack labels or fields before the inputs become cramped.
+- **Verify empty and populated forms.** Check typical and long values, translated labels, validation errors, and autofilled data. Evaluate how easily users can enter information, locate a specific field, and review existing values.
+
 ## Keep the meaning of icons and colors consistent
 
 - Use the same symbol for the same action in the same context. Follow the project's icon set and match optical size, stroke weight, and alignment. Size the interactive area separately to suit how the control is operated.
