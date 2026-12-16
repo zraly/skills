@@ -14,9 +14,13 @@ Improve an interface while keeping the look and feel of your application.
 
 The skill studies your existing components, design conventions, and real data. It can suggest changes in an isolated preview or implement them in your code. It checks the result in the browser and shows rendered before-and-after comparisons.
 
-![Domain transfer dialog before and after simplifying the choices and highlighting the recommended option](examples/zraly-ui/domain-transfer-dialog.png)
+### Examples
 
-![Hosting checkout before and after grouping longer billing periods and simplifying the order summary](examples/zraly-ui/hosting-checkout.png)
+Select a preview to see the full before-and-after comparison.
+
+| Domain transfer | Hosting checkout | Billing form |
+| --- | --- | --- |
+| [![Simplified transfer options](examples/zraly-ui/domain-transfer-dialog-thumb.png)](examples/zraly-ui/domain-transfer-dialog.png) | [![Shorter list of hosting periods](examples/zraly-ui/hosting-checkout-thumb.png)](examples/zraly-ui/hosting-checkout.png) | [![Billing labels aligned beside their fields](examples/zraly-ui/billing-form-thumb.png)](examples/zraly-ui/billing-form.png) |
 
 ### Try it
 
