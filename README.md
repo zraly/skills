@@ -16,6 +16,8 @@ The skill studies your existing components, design conventions, and real data. I
 
 ![Domain transfer dialog before and after simplifying the choices and highlighting the recommended option](examples/zraly-ui/domain-transfer-dialog.png)
 
+![Hosting checkout before and after grouping longer billing periods and simplifying the order summary](examples/zraly-ui/hosting-checkout.png)
+
 ### Try it
 
 - Review this dialog and show me how you would improve it without changing the source files.
