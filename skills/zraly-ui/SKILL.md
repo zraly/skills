@@ -76,10 +76,12 @@ When proposing or implementing visible changes to an existing interface, capture
 - Before picking a color, identify its role, such as body text, selection, focus, or warning. Use the corresponding semantic token. If the same role needs adjustment in several places, start at its shared source and check the effect on other uses.
 - Make important states distinguishable independently of color. Verify contrast against the actual background in all supported themes.
 
-## Preserve context when layout or state changes
+## Preserve context and layout stability
 
 - Preserve the order of work as the screen narrows. Decide what users need to keep at hand and what they can open as needed.
-- When content expands, disappears, or loads, check the surrounding interface too. Preserve orientation, selection, and focus where the interaction calls for it. When an element disappears, check what happens to the space it occupied.
+- **Prevent avoidable shifts.** Reserve space for images and incoming content when their dimensions are predictable. Account for font changes, loading indicators, and scrollbars that can change the available width and cause text to wrap.
+- **Render the initial state directly.** Use what is already known about the content and the user's choices. Avoid briefly showing a default state or animating a correction as the interface initializes.
+- **Preserve the user's place.** When content changes, consider what the user is reading or interacting with. Keep it in view and, where possible, in the same position. Preserve selection and focus.
 - Give timely feedback and describe the state the application can confirm. Show an immediate change ahead of confirmation when it can be safely reversed.
 - Use the application's established hover, focus, and pressed states. Check that it is clear which element is responding and that its content remains readable and recognizable.
 
@@ -91,10 +93,13 @@ When proposing or implementing visible changes to an existing interface, capture
 
 - For every UI change, consider the affected state and layout changes. Use a transition if it provides clear feedback, makes a state change perceptible, or helps users follow where content came from, where it went, or why nearby elements moved. Common cases include expanding, collapsing, and replacing content. For frequent actions, consider whether an instant change or very brief feedback conveys the same information.
 - For the same kind of interaction, use the project's shared component or its established transition and timing. If there is no suitable transition or several fit, explain the options and clarify the choice before implementing. Design a new transition within the shared motion system, and reuse its parameters and behavior wherever the interaction recurs. Respect reduced-motion preferences.
+- **Coordinate changes in occupied space.** When a section expands or contracts, include the spacing, labels, and controls that affect its size in the same transition. Time the appearance and disappearance of content so it stays readable as the available space changes.
+- When users reverse or repeat an action mid-transition, continue from the current visual state toward the latest requested state.
 
 ## Verify decisions in the rendered interface
 
 - Check that alignment, spacing, and grouping hold as the size of the element, its container, or its content varies.
 - Depending on the scope, check typical, long, missing, and empty content. At narrow and wide screen widths, check common edges, alignment, and whether actions clearly belong to their content. When changing an interaction, also verify hover, focus, keyboard and touch operation, and, where relevant, progress, errors, and rapid repetition. Include elements introduced by shared styles. If verification was limited to a test page, say so.
-- Check a changed transition in the target interface in both directions, on rapid toggling, and with reduced motion enabled. Watch labels, buttons, and surrounding content. Elements that together change a section's dimensions should take part in the same transition.
+- Check the first render with delayed resources or an empty cache where relevant. Try viewport sizes where a small change makes text wrap or a scrollbar appear.
+- Check changed transitions in both directions, on rapid toggling, and with reduced motion enabled. Watch the surrounding interface from the first frame to the last. If anything jumps, slow down the transition or compare positions across frames to identify the cause.
 - When two solutions seem equally suitable, choose the one that preserves more useful context and requires less explanation during use.
