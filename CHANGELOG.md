@@ -4,12 +4,14 @@
 
 ### zraly-ui
 
+- Updated before-and-after comparisons with a neutral gray background, left-aligned labels, and rounded screenshots with a subtle outline and no shadow.
 - Reviews the steps a task requires before suggesting visual changes. It looks for unnecessary confirmations and checks whether each control fits the action.
 - Reassesses earlier design decisions during follow-up reviews, including the agent’s own suggestions.
 - Compares stacked and inline layouts for compact panels, dropdowns, and popovers.
 
 ### Documentation
 
+- Refreshed all three README examples and their full-size comparisons to match the new style.
 - Expanded the usage guide with examples for screenshot reviews, project-specific feedback, and targeted changes.
 - Replaced the thumbnail grid with a collapsible gallery showing full screenshots side by side.
 - Added update instructions and this changelog.

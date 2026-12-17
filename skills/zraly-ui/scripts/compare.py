@@ -7,7 +7,7 @@
 import argparse
 from pathlib import Path
 
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageChops, ImageDraw, ImageFont
 
 
 def label_font(size, custom):
@@ -33,12 +33,25 @@ def compose(images, labels, layout, scale, font):
     heights = [image.height + label_height for image in images]
     content_width = 2 * width + gap if row else width
     content_height = max(heights) if row else sum(heights) + gap
-    canvas = Image.new("RGB", (content_width + 2 * padding, content_height + 2 * padding), "#e7e5e4")
-    draw = ImageDraw.Draw(canvas)
+    canvas = Image.new("RGB", (content_width + 2 * padding, content_height + 2 * padding), "#f2f2f2")
+    draw = ImageDraw.Draw(canvas, "RGBA")
+    radius = 8 * scale
     x = y = padding
     for image, label, height in zip(images, labels, heights):
-        draw.text((x + width // 2, y + 10 * scale), label, font=font, anchor="mm", fill="#44403c")
-        canvas.paste(image, (x, y + label_height), image)
+        draw.text((x, y + 10 * scale), label, font=font, anchor="lm", fill="#444e5b")
+        top = y + label_height
+        draw.rounded_rectangle(
+            (x - scale, top - scale, x + image.width + scale - 1, top + image.height + scale - 1),
+            radius + scale, fill=(15, 23, 42, 15),
+        )
+
+        # Antialias the corners without resampling the screenshot.
+        mask = Image.new("L", (image.width * 2, image.height * 2))
+        ImageDraw.Draw(mask).rounded_rectangle(
+            (0, 0, mask.width - 1, mask.height - 1), radius * 2, fill=255,
+        )
+        mask = mask.resize(image.size, Image.Resampling.LANCZOS)
+        canvas.paste(image, (x, top), ImageChops.multiply(mask, image.getchannel("A")))
         if row:
             x += width + gap
         else:
@@ -54,7 +67,7 @@ def main():
     parser.add_argument("--labels", nargs=2, default=("Before", "After"))
     parser.add_argument("--layout", choices=("auto", "row", "column"), default="auto")
     parser.add_argument("--scale", type=int, choices=(1, 2, 3, 4), default=2,
-                        help="Screenshot pixels per CSS pixel, used only for layout and labels")
+                        help="Screenshot pixels per CSS pixel, used to scale the frame and labels")
     parser.add_argument("--font", help="Path to a font supporting the label language")
     args = parser.parse_args()
     if args.output.suffix.lower() != ".png":
