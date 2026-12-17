@@ -97,6 +97,8 @@ When proposing or implementing visible changes to an existing interface, capture
 
 ## Design forms for scanning and data entry
 
+- **Actively evaluate compact alternatives.** For small contextual panels, dropdowns, and popovers, compare stacked layouts with inline label–control layouts. Consider shorter context-aware labels and reducing unnecessary vertical space while preserving readability and comfortable interaction targets.
+
 - **Size fields for realistic values.** Use a small set of recurring widths from the design system. Give short identifiers, postal codes, and phone numbers less space than names, addresses, and email addresses. Allow for international formats. Keep visible width independent of validation limits.
 - **Evaluate label placement.** For long forms with short, familiar labels and enough space, compare labels above the controls with a dedicated label column beside them. Align the starts of labels and controls along consistent axes. Prefer labels above when space is limited, labels are long, or questions require careful reading.
 - **Review the rhythm of the entire form.** Check whether repeated rows make fields hard to locate. Use meaningful differences in width, placement, and grouping to help users scan. Keep comfortable control sizes and spacing.
