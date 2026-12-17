@@ -18,11 +18,35 @@ When invoked with a screenshot, page URL, UI component, template, or other inter
 
 When the user gives a specific request, follow its scope.
 
+## Reconsider the interaction model before styling
+
+Describe the user's goal without naming the controls in the screenshot. Identify what state the user needs to see, what they can change, and when each change should take effect. Treat the current layout and workflow as one possible solution. Preserve explicit requirements and stay within the requested scope.
+
+Before adjusting spacing or typography, look for steps, confirmations, or controls that can be removed or combined. Compare the current approach with a simpler alternative when one is plausible. Weigh the number of actions against clarity, discoverability, accessibility, and the cost of mistakes. If a different interaction works better, lead with it in the first proposal and show how it behaves in the relevant states.
+
+## Choose controls by their meaning
+
+Inspect the application's shared components and examples of their use. Search by behavior across the product, including settings and other features that serve a different domain. Use these guidelines to identify candidates.
+
+- For opposite actions such as Enable and Disable, check whether they represent one persistent setting. Prefer a labeled switch when the change is immediate and reversible. Show both states.
+- For a binary choice submitted with the rest of a form, consider a checkbox.
+- For mutually exclusive choices, compare radio buttons, segmented controls, and selects based on the number of options, label length, and available space.
+- Use a button for a one-time command. Consider a menu for less frequent contextual actions and a removable chip for an active filter or selection.
+
+When a shared component fits better than the existing controls, include it in the initial proposal. Check that the component communicates the current state and the effect of activating it. For example, a close icon in a panel can be mistaken for dismissing the panel when it actually disables a feature.
+
+## Minimize unnecessary interaction
+
+- For independent, low-risk, reversible settings, consider saving each valid change automatically. Check how pending saves, rapid changes, and failures are handled. Keep the last confirmed state clear and provide a way to retry.
+- Keep an explicit Apply or Save action when several fields must change together or users need to review the result. Preserve confirmation for destructive, costly, or consequential actions.
+- Place dependent settings near the control that enables them. Consider keeping their values visible and disabled while the feature is off if this helps users anticipate what will happen when they turn it back on.
+- In compact menus, compare short labels beside fields with labels above them. Check long translated values and narrow screens before choosing the layout.
+
 ## Make design decisions in order
 
 1. **What does the user need to understand or do in this state?** Identify the primary content, the current state, and the next action if one is needed. Distinguish what users look for while scanning from what they need once they start working with an individual item.
 2. **Where does the application already handle the same situation?** Look for the same purpose and interaction, including in other parts of the interface. Carry over the controls, hierarchy, icons, dimensions, and states. Check how the group’s container sets spacing, insets, and alignment for its elements. If the existing example does not fit, identify the specific difference that calls for a departure.
-3. **What should change first?** When it is unclear what belongs together, start with placement, spacing, and alignment. When the relationships are clear but secondary elements draw attention away from the primary one, adjust size, typography, or contrast using the application's design system.
+3. **What should change first?** Resolve the workflow and choice of controls first. Then clarify grouping through placement, spacing, and alignment. Adjust size, typography, or contrast when secondary elements draw attention away from the primary one.
 4. **How will you tell whether the change works?** Revisit the original problem in the rendered interface. When grouping elements, check whether it is apparent at a glance which content an action belongs to. When changing an interaction, check that the state change is perceptible and the content stays readable.
 
 ## Derive scenarios from the actual code
@@ -119,8 +143,11 @@ When proposing or implementing visible changes to an existing interface, capture
 
 After preparing a proposal or implementing changes, take a fresh look at the whole affected interface in context. Start from the user's task and the rendered result. Check each requested change individually, then inspect the combined result for interactions and regressions beyond the original findings.
 
+Ask yourself whether you would choose these controls and this workflow if you were designing the interface from scratch with the same requirements and design system. If you would choose differently, revisit the proposal before presenting it.
+
 Review each category independently. Track which checks passed, which need attention, which could not be verified, and which do not apply.
 
+- Suitability of controls, number of steps, and timing of changes
 - Visual hierarchy and emphasis
 - Horizontal and vertical alignment, checked separately
 - Spacing and grouping
