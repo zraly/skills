@@ -10,6 +10,16 @@ I’ve been designing user interfaces for many years. I keep refining `zraly-ui`
 npx skills@latest add zraly/skills
 ```
 
+## Update
+
+See the [changelog](CHANGELOG.md) for what’s new. To check for updates without changing your installed skills, run `npx skills@latest check`.
+
+To update just `zraly-ui`, run
+
+```sh
+npx skills@latest update zraly-ui
+```
+
 ## [zraly-ui](skills/zraly-ui/SKILL.md)
 
 Improve an interface while keeping the look and feel of your application.
