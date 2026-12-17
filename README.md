@@ -2,6 +2,8 @@
 
 A collection of agent skills for software development and design.
 
+I’ve been designing user interfaces for many years. I keep refining `zraly-ui` as I use it in my own projects, drawing on both my personal taste and established design practices. I hope it saves you hours of work. I’d love to hear [what worked for you and what I could improve](https://github.com/zraly/skills/issues).
+
 ## Install
 
 ```sh
@@ -12,21 +14,51 @@ npx skills@latest add zraly/skills
 
 Improve an interface while keeping the look and feel of your application.
 
-The skill studies your existing components, design conventions, and real data. It can suggest changes in an isolated preview or implement them in your code. It checks the result in the browser and shows rendered before-and-after comparisons.
+### What it does
+
+- Improve visual hierarchy, spacing, alignment, and typography.
+- Refine colors, icons, components, and interaction patterns.
+- Simplify interface copy and remove redundant visual emphasis.
+- Preserve context through layout changes and meaningful motion.
+- Follow the application's existing design system and conventions.
+- Derive real-world scenarios and edge cases from application code.
+- Verify results in the browser across screen sizes and interaction states.
+- Show rendered before-and-after comparisons to support design decisions.
+- Number independent suggestions so you can choose exactly what to implement.
 
 ### Examples
 
-Select a preview to see the full before-and-after comparison.
+<details open>
+<summary><strong>Domain transfer</strong> — Make the recommended option easier to spot</summary>
+<p><img src="examples/zraly-ui/domain-transfer-dialog.png" alt="Simpler choices with a separate recommendation badge"></p>
+<p><a href="examples/zraly-ui/domain-transfer-dialog.png">View full comparison</a></p>
+</details>
 
-| Domain transfer | Hosting checkout | Billing form |
-| --- | --- | --- |
-| [![Simplified transfer options](examples/zraly-ui/domain-transfer-dialog-thumb.png)](examples/zraly-ui/domain-transfer-dialog.png) | [![Shorter list of hosting periods](examples/zraly-ui/hosting-checkout-thumb.png)](examples/zraly-ui/hosting-checkout.png) | [![Billing labels aligned beside their fields](examples/zraly-ui/billing-form-thumb.png)](examples/zraly-ui/billing-form.png) |
+<details>
+<summary><strong>Hosting checkout</strong> — Show shorter billing periods first</summary>
+<p><img src="examples/zraly-ui/hosting-checkout-thumb.png" alt="Six visible options compared with three and a link to longer periods"></p>
+<p><a href="examples/zraly-ui/hosting-checkout.png">View full comparison</a></p>
+</details>
+
+<details>
+<summary><strong>Billing form</strong> — Align labels beside the fields</summary>
+<p><img src="examples/zraly-ui/billing-form-thumb.png" alt="The same four fields with labels above and beside the inputs"></p>
+<p><a href="examples/zraly-ui/billing-form.png">View full comparison</a></p>
+</details>
 
 ### Try it
 
-- Review this dialog and show me how you would improve it without changing the source files.
-- Improve the visual hierarchy of this settings page while preserving our existing design system.
-- Check how this component behaves with real data, long names, and narrow screens.
+**Start with a screenshot.** In Codex, attach a screenshot of your UI and type just `$zraly-ui`. The agent reviews the whole screen. When it finds a useful improvement and can render a preview, it shows you the original and the proposed design in one image. Your source files stay untouched until you ask for implementation.
+
+**Try it inside your project.** With access to the code, the agent can account for behavior a screenshot can’t show. For example, in the domain transfer dialog above, one option disappears when the customer orders domain parking.
+
+**Focus on one change.** Add a short instruction to narrow the review.
+
+> $zraly-ui Make the recommended option easier to spot. Keep the wording as it is.
+
+If you like only some of the suggestions, reply with their numbers.
+
+> Implement 1 and 3.
 
 ## License
 
