@@ -36,13 +36,13 @@ Improve an interface while keeping the look and feel of your application.
 
 <details>
 <summary><strong>Hosting checkout</strong> — Show shorter billing periods first</summary>
-<p><img src="examples/zraly-ui/hosting-checkout-thumb.png" alt="Six visible options compared with three and a link to longer periods"></p>
+<p><img src="examples/zraly-ui/hosting-checkout-thumb.png" alt="Full hosting checkout before and after simplifying the billing options and order summary"></p>
 <p><a href="examples/zraly-ui/hosting-checkout.png">View full comparison</a></p>
 </details>
 
 <details>
 <summary><strong>Billing form</strong> — Align labels beside the fields</summary>
-<p><img src="examples/zraly-ui/billing-form-thumb.png" alt="The same four fields with labels above and beside the inputs"></p>
+<p><img src="examples/zraly-ui/billing-form-thumb.png" alt="Full billing and contact form with labels above the fields and then beside them"></p>
 <p><a href="examples/zraly-ui/billing-form.png">View full comparison</a></p>
 </details>
 
