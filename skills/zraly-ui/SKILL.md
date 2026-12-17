@@ -20,6 +20,8 @@ When the user gives a specific request, follow its scope.
 
 ## Reconsider the interaction model before styling
 
+**Review with fresh eyes.** During a UI review, temporarily set aside previous design decisions, including your own recommendations and implementations. Reassess the interface from the user's perspective. Preserve explicit requirements, but do not treat earlier implementation choices as constraints.
+
 Describe the user's goal without naming the controls in the screenshot. Identify what state the user needs to see, what they can change, and when each change should take effect. Treat the current layout and workflow as one possible solution. Preserve explicit requirements and stay within the requested scope.
 
 Before adjusting spacing or typography, look for steps, confirmations, or controls that can be removed or combined. Compare the current approach with a simpler alternative when one is plausible. Weigh the number of actions against clarity, discoverability, accessibility, and the cost of mistakes. If a different interaction works better, lead with it in the first proposal and show how it behaves in the relevant states.
