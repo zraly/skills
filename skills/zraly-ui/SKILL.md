@@ -95,6 +95,8 @@ When proposing or implementing visible changes to an existing interface, capture
 - **Empty space should serve a purpose.** Look at the largest empty area in the composition. Would reducing it make grouping, hierarchy, readability, or interaction worse? If so, the space serves a purpose. Otherwise, adjust placement or size. Give the primary content room when a larger scale helps users work with it. If none of the elements benefit, compact the group. Judge the result by how clearly the elements relate and how easy they are to use.
 - Give primary content precedence through space, order, and typography. Give supporting text and metadata less visual weight. Use the existing size, weight, and color for each role while keeping the text readable.
 - **Avoid redundant emphasis.** Consider the emphasis an element already receives from its position, size, weight, and surrounding context before adding more. Within an already prominent heading or label, keep a consistent font weight unless highlighting a specific part meaningfully improves scanning or comprehension.
+- **Place supporting information according to its meaning.** Identify whether it describes a state, input, group, or action and keep it close to that element. For short action-related guidance, prefer placing it beside the button when space allows and below it on narrow screens. Keep critical consequences visible before commitment.
+- **Question the necessity of every notice.** Remove obsolete or redundant information, combine related messages, and reserve prominent alerts for content that genuinely requires attention.
 
 ## Design forms for scanning and data entry
 
